@@ -27,10 +27,6 @@ def get_status():
     # Model display
     model_name = data.get("model", {}).get("display_name", "Claude")
 
-    # Context tokens
-    ctx = data.get("context_window", {})
-    tokens = ctx.get("total_input_tokens", 0)
-
     # Check project cache age
     cwd = data.get("workspace", {}).get("current_dir", os.getcwd())
     project_slug = cwd.replace("/", "-")
